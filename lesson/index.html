@@ -522,9 +522,83 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
   html:not(.gs) .rv:not(.in){translate:none}
   .fc.on .in{transform:none}.fc.on .fa{visibility:hidden}.fc .fb{transform:none;visibility:hidden}.fc.on .fb{visibility:visible}
 }
+
+/* ===== upgrade: rhythm, photo frames, press feedback, diagrams ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-swap:cubic-bezier(.2,0,0,1)}
+@media(min-width:900px){section{padding:128px 0}.sp{height:40px}}
+/* alternating section bands: dark / slightly lifted */
+#what,#order,#mistakes,#sum{background:#101010;border-top:1px solid #191919;border-bottom:1px solid #191919}
+/* Dias photos: frame keeps the photo's own aspect ratio */
+.pfig{margin:0;position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#141414;transition:translate .35s var(--ease-out),border-color .35s}
+.pfig img{display:block;width:100%;height:100%;object-fit:cover}
+@media(hover:hover){.pfig:hover{translate:0 -4px;border-color:#4a4a4a}}
+.storyx{display:grid;gap:16px}
+.storyx.port .pfig{max-width:420px;width:100%;margin:0 auto}
+.storyx .story{grid-template-columns:1fr}
+@media(min-width:760px){
+  .storyx.port{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);align-items:start}
+  .storyx.port .pfig{max-width:none;position:sticky;top:84px}
+}
+@media(min-width:1000px){
+  .storyx.land{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:18px}
+  .storyx.land .pfig{position:sticky;top:84px}
+  .storyx{gap:18px}
+}
+/* press feedback */
+.chip{transition:background .2s,color .2s,translate .2s var(--ease-out),scale .14s var(--ease-out)}
+.opt{transition:background .2s,color .2s,translate .2s var(--ease-out),scale .14s var(--ease-out)}
+.trb,.menu-b{transition:background .2s,color .2s,scale .14s var(--ease-out)}
+.stop{transition:border-color .2s,translate .2s var(--ease-out),scale .14s var(--ease-out)}
+.card{transition:translate .25s var(--ease-out),border-color .25s,background .25s,scale .14s var(--ease-out)}
+.chip:active,.opt:active:not(:disabled),.trb:active,.menu-b:active,.stop:active,.tri .card:active,.stp:active .sim{scale:.97}
+.btn{transition:translate .18s var(--ease-out),box-shadow .18s var(--ease-out),background .18s}
+/* speaker button: icon swaps to a small equalizer while audio plays */
+.say{position:relative;overflow:hidden;transition:background .2s,color .2s,scale .16s var(--ease-out)}
+.say:active{scale:.9}
+.say .ic,.say .eq{transition:opacity .3s var(--ease-swap),scale .3s var(--ease-swap),filter .3s var(--ease-swap)}
+.say .eq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;opacity:0;scale:.25;filter:blur(4px);pointer-events:none}
+.say .eq i{display:block;width:3px;height:15px;border-radius:2px;background:currentColor;transform:scaleY(.3)}
+.say.playing .ic{opacity:0;scale:.25;filter:blur(4px)}
+.say.playing .eq{opacity:1;scale:1;filter:blur(0)}
+.say.playing .eq i{animation:eqb .86s ease-in-out infinite}
+.say.playing .eq i:nth-child(2){animation-delay:-.32s}
+.say.playing .eq i:nth-child(3){animation-delay:-.58s}
+.say.playing .eq i:nth-child(4){animation-delay:-.16s}
+@keyframes eqb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+/* hover for static blocks (every card reacts) */
+.warn{transition:border-color .25s,background .25s,translate .7s cubic-bezier(.2,.8,.2,1)}
+.warn:hover{border-color:#57402f;background:#211a16}
+.comp,.oscene,.score,.tbl{transition:border-color .25s}
+.comp:hover,.oscene:hover,.score:hover,.tbl:hover{border-color:var(--line2)}
+.xq:not(.ok):not(.bad):hover{border-color:var(--line2)}
+.ul{gap:8px}
+@media(min-width:900px){.ul{grid-template-columns:1fr 1fr;gap:12px 18px}}
+.ul li{padding:16px;border-radius:var(--r2);border:1px solid transparent;transition:background .25s,border-color .25s,translate .7s cubic-bezier(.2,.8,.2,1)}
+.ul li:hover{background:var(--card);border-color:var(--line)}
+.ul li .ibox,.feat .ibox,.st .hd .ibox{transition:background .25s,color .25s}
+.ul li:hover .ibox,.feat:hover .ibox,.st:hover .hd .ibox{background:var(--peach);color:#1b1208}
+.kpis>div{transition:translate .25s var(--ease-out)}
+.kpis>div:hover{translate:0 -3px}
+.kpis>div:hover .num{color:var(--peach)}
+.kpis .num{transition:color .25s}
+/* summary diagrams: how each linking word moves the thought */
+.qd{display:block;width:100%;max-width:240px;height:auto;margin:-4px 0 14px;overflow:visible}
+.qd .qr{fill:none;stroke:#2a2a2a;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.qd .qp,.qd .qa{fill:none;stroke:var(--peach);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.qd .qn{fill:#1d1d1d;stroke:#4d4d4d;stroke-width:2}
+.qd .qn.hot{fill:var(--peach);stroke:none}
+.qd .qdot{fill:#fff}
+.q3 .card:hover .qd .qr{stroke:#333}
+@media (prefers-reduced-motion: reduce){
+  .say.playing .eq i:nth-child(1){transform:scaleY(.5)}.say.playing .eq i:nth-child(2){transform:scaleY(.95)}
+  .say.playing .eq i:nth-child(3){transform:scaleY(.7)}.say.playing .eq i:nth-child(4){transform:scaleY(.4)}
+  .pfig:hover,.kpis>div:hover{translate:none}
+  .qd .qdot{display:none}
+}
 </style>
 
 
+<script src="../media/voice/voice.js?v=1q32zw1"></script>
 </head>
 <body>
 
@@ -638,7 +712,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     </div>
   </div>
 </section>
-<div class="bandwrap" aria-hidden="true"><div class="band"><div class="trk"><span>however</span><img src="../media/em-scream.webp" alt="" width="44" height="44" loading="lazy"><span>therefore</span><img src="../media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>in fact</span><img src="../media/em-eyes.webp" alt="" width="44" height="44" loading="lazy"><span>honestly</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>moreover</span><img src="../media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>although</span><img src="../media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>namely</span><img src="../media/em-point.webp" alt="" width="44" height="44" loading="lazy"><span>overall</span><img src="../media/em-star.webp" alt="" width="44" height="44" loading="lazy"><span>however</span><img src="../media/em-scream.webp" alt="" width="44" height="44" loading="lazy"><span>therefore</span><img src="../media/em-check.webp" alt="" width="44" height="44" loading="lazy"><span>in fact</span><img src="../media/em-eyes.webp" alt="" width="44" height="44" loading="lazy"><span>honestly</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44" loading="lazy"><span>moreover</span><img src="../media/em-rocket.webp" alt="" width="44" height="44" loading="lazy"><span>although</span><img src="../media/em-thinking.webp" alt="" width="44" height="44" loading="lazy"><span>namely</span><img src="../media/em-point.webp" alt="" width="44" height="44" loading="lazy"><span>overall</span><img src="../media/em-star.webp" alt="" width="44" height="44" loading="lazy"></div></div></div>
+<div class="bandwrap" aria-hidden="true"><div class="band"><div class="trk"><span>however</span><img src="../media/em-scream.webp" alt="" width="44" height="44"><span>therefore</span><img src="../media/em-check.webp" alt="" width="44" height="44"><span>in fact</span><img src="../media/em-eyes.webp" alt="" width="44" height="44"><span>honestly</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44"><span>moreover</span><img src="../media/em-rocket.webp" alt="" width="44" height="44"><span>although</span><img src="../media/em-thinking.webp" alt="" width="44" height="44"><span>namely</span><img src="../media/em-point.webp" alt="" width="44" height="44"><span>overall</span><img src="../media/em-star.webp" alt="" width="44" height="44"><span>however</span><img src="../media/em-scream.webp" alt="" width="44" height="44"><span>therefore</span><img src="../media/em-check.webp" alt="" width="44" height="44"><span>in fact</span><img src="../media/em-eyes.webp" alt="" width="44" height="44"><span>honestly</span><img src="../media/em-loveyou.webp" alt="" width="44" height="44"><span>moreover</span><img src="../media/em-rocket.webp" alt="" width="44" height="44"><span>although</span><img src="../media/em-thinking.webp" alt="" width="44" height="44"><span>namely</span><img src="../media/em-point.webp" alt="" width="44" height="44"><span>overall</span><img src="../media/em-star.webp" alt="" width="44" height="44"></div></div></div>
 
 <!-- STORY -->
 <section id="story" data-name="История">
@@ -646,6 +720,8 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     <h2 class="mega">Моё первое эссе развалилось</h2>
     <p class="lede">Слова знал. Грамматику знал. Текст всё равно разваливался. Сейчас расскажу почему.</p>
     <div class="sp"></div>
+    
+    <div class="storyx port"><figure class="pfig" style="aspect-ratio:3/4"><img src="../media/dias-IMG_9772.webp" alt="Диас, автор курса Dias English" width="1200" height="1600" loading="lazy"></figure>
     <div class="story">
       <article class="st rv"><img class="stem" src="../media/em-sweat.webp" alt="" width="58" height="58" loading="lazy"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-pen-line"/></svg></span>Эссе №1</div>
         <p>Готовлюсь к IELTS. Пишу первое эссе. Предложения короткие. Правильные. Как кирпичи.</p>
@@ -656,6 +732,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
       <article class="st rv"><img class="stem" src="../media/em-grimace.webp" alt="" width="58" height="58" loading="lazy"><div class="hd"><span class="ibox"><svg class="ic"><use href="#i-repeat"/></svg></span>Итог</div>
         <p>Переписал три эссе, пока понял, какая связка за что отвечает.</p>
         <p>Расскажу, чтобы ты три эссе не переписывал.</p></article>
+    </div>
     </div>
     <div class="sp"></div>
     <h3>Маршрут гайда</h3>
@@ -764,7 +841,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
       <h3>despite любит -ing</h3>
       <p class="txt">После <span class="de" lang="en">despite</span> нельзя целое предложение. Только существительное или глагол с <b>-ing</b>.</p>
       <div class="build" id="build"><span class="p" lang="en">despite</span><span class="op">+</span><span class="p end" lang="en">being tired</span><span class="op">=</span><span class="p res" lang="en">Despite <span class="end">being</span> tired</span></div>
-      <p class="cres"><span class="de" lang="en">Despite being tired, we went to the mountains.</span> <span class="ru">Несмотря на усталость, мы поехали в горы.</span> <button class="say" data-say="Despite being tired, we went to the mountains." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></p>
+      <p class="cres"><span class="de" lang="en">Despite being tired, we went to the mountains.</span> <span class="ru">Несмотря на усталость, мы поехали в горы.</span> <button class="say" data-say="Despite being tired, we went to the mountains." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></p>
     </div>
   </div>
 </section>
@@ -795,7 +872,7 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
         <h3>Ошибка 3. however через запятую</h3>
         <p>Два целых предложения нельзя склеить запятой, даже с <span class="de" lang="en">however</span>. Нужна точка или точка с запятой.</p>
         <div class="merge" id="merge" style="margin:18px 0 10px"><span class="m" lang="en">, however</span><svg class="ic"><use href="#i-arrow-right"/></svg><span class="m" lang="en"><span class="end">;</span> however<span class="end">,</span></span></div>
-        <p><span class="de" lang="en">I want a new phone; however, I'm broke.</span> <span class="ru">Хочу новый телефон, однако я на мели.</span> <button class="say" data-say="I want a new phone; however, I'm broke." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg></button></p>
+        <p><span class="de" lang="en">I want a new phone; however, I'm broke.</span> <span class="ru">Хочу новый телефон, однако я на мели.</span> <button class="say" data-say="I want a new phone; however, I'm broke." aria-label="Озвучить"><svg class="ic"><use href="#i-volume-2"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></p>
       </div>
       <div class="card rv" style="translate:none">
         <span class="ibox"><svg class="ic"><use href="#i-triangle-alert"/></svg></span>
@@ -831,17 +908,17 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
     <p class="lede">Пишешь следующее предложение. Спроси себя, что оно делает.</p>
     <div class="sp"></div>
     <div class="q3">
-      <div class="card rv"><b>Добавляет мысль?</b>Ставь дополнение.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">moreover, in addition</span></span></div>
-      <div class="card rv"><b>Спорит с прошлым?</b>Ставь контраст.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">however, although</span></span></div>
-      <div class="card rv"><b>Вытекает из прошлого?</b>Ставь следствие.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">therefore, as a result</span></span></div>
-      <div class="card rv"><b>Закрывает тему?</b>Ставь итог.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">overall, in short</span></span></div>
+      <div class="card rv"><svg class="qd" data-qd="add" viewBox="0 0 200 84" aria-hidden="true"><path class="qr" d="M18 42 H182"/><path class="qp" d="M18 42 H182"/><path class="qa" d="M172 34 L182 42 L172 50"/><circle class="qn" cx="18" cy="42" r="9"/><circle class="qn" cx="80" cy="42" r="9"/><circle class="qn hot" cx="142" cy="42" r="9"/><circle class="qdot" cx="18" cy="42" r="5"/></svg><b>Добавляет мысль?</b>Ставь дополнение.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">moreover, in addition</span></span></div>
+      <div class="card rv"><svg class="qd" data-qd="con" viewBox="0 0 200 84" aria-hidden="true"><path class="qr" d="M18 62 H96 C126 62 132 22 162 22 H182"/><path class="qp" d="M18 62 H96 C126 62 132 22 162 22 H182"/><path class="qa" d="M172 14 L182 22 L172 30"/><circle class="qn" cx="18" cy="62" r="9"/><circle class="qn hot qblink" cx="104" cy="58" r="6"/><circle class="qn" cx="162" cy="22" r="9"/><circle class="qdot" cx="18" cy="62" r="5"/></svg><b>Спорит с прошлым?</b>Ставь контраст.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">however, although</span></span></div>
+      <div class="card rv"><svg class="qd" data-qd="cause" viewBox="0 0 200 84" aria-hidden="true"><path class="qr" d="M18 42 H170"/><path class="qp" d="M18 42 H170"/><path class="qa" d="M118 32 L130 42 L118 52"/><circle class="qn" cx="18" cy="42" r="9"/><circle class="qn hot big" cx="168" cy="42" r="15"/><circle class="qdot" cx="18" cy="42" r="5"/></svg><b>Вытекает из прошлого?</b>Ставь следствие.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">therefore, as a result</span></span></div>
+      <div class="card rv"><svg class="qd" data-qd="sum" viewBox="0 0 200 84" aria-hidden="true"><path class="qr" d="M18 14 C90 14 110 42 168 42 M18 42 H168 M18 70 C90 70 110 42 168 42"/><path class="qp" d="M18 14 C90 14 110 42 168 42"/><path class="qp" d="M18 42 H168"/><path class="qp" d="M18 70 C90 70 110 42 168 42"/><circle class="qn" cx="18" cy="14" r="7"/><circle class="qn" cx="18" cy="42" r="7"/><circle class="qn" cx="18" cy="70" r="7"/><circle class="qn hot big" cx="168" cy="42" r="15"/></svg><b>Закрывает тему?</b>Ставь итог.<span class="arr"><svg class="ic"><use href="#i-arrow-right"/></svg><span lang="en">overall, in short</span></span></div>
     </div>
     <h3>Шпаргалка на все 55</h3>
     <div class="tabs" id="tabs"></div>
     <div class="tbl" id="tbl"></div>
   </div>
 </section>
-<div class="bandwrap" aria-hidden="true"><div class="band dark"><div class="trk"><span>in my view</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44" loading="lazy"><span>as a result</span><img src="../media/em-zap.webp" alt="" width="44" height="44" loading="lazy"><span>on the other hand</span><img src="../media/em-tipping.webp" alt="" width="44" height="44" loading="lazy"><span>despite</span><img src="../media/em-fire.webp" alt="" width="44" height="44" loading="lazy"><span>likewise</span><img src="../media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>in short</span><img src="../media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>fortunately</span><img src="../media/em-partyface.webp" alt="" width="44" height="44" loading="lazy"><span>to me</span><img src="../media/em-speech.webp" alt="" width="44" height="44" loading="lazy"><span>in my view</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44" loading="lazy"><span>as a result</span><img src="../media/em-zap.webp" alt="" width="44" height="44" loading="lazy"><span>on the other hand</span><img src="../media/em-tipping.webp" alt="" width="44" height="44" loading="lazy"><span>despite</span><img src="../media/em-fire.webp" alt="" width="44" height="44" loading="lazy"><span>likewise</span><img src="../media/em-heart.webp" alt="" width="44" height="44" loading="lazy"><span>in short</span><img src="../media/em-coffee.webp" alt="" width="44" height="44" loading="lazy"><span>fortunately</span><img src="../media/em-partyface.webp" alt="" width="44" height="44" loading="lazy"><span>to me</span><img src="../media/em-speech.webp" alt="" width="44" height="44" loading="lazy"></div></div></div>
+<div class="bandwrap" aria-hidden="true"><div class="band dark"><div class="trk"><span>in my view</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44"><span>as a result</span><img src="../media/em-zap.webp" alt="" width="44" height="44"><span>on the other hand</span><img src="../media/em-tipping.webp" alt="" width="44" height="44"><span>despite</span><img src="../media/em-fire.webp" alt="" width="44" height="44"><span>likewise</span><img src="../media/em-heart.webp" alt="" width="44" height="44"><span>in short</span><img src="../media/em-coffee.webp" alt="" width="44" height="44"><span>fortunately</span><img src="../media/em-partyface.webp" alt="" width="44" height="44"><span>to me</span><img src="../media/em-speech.webp" alt="" width="44" height="44"><span>in my view</span><img src="../media/em-sunglasses.webp" alt="" width="44" height="44"><span>as a result</span><img src="../media/em-zap.webp" alt="" width="44" height="44"><span>on the other hand</span><img src="../media/em-tipping.webp" alt="" width="44" height="44"><span>despite</span><img src="../media/em-fire.webp" alt="" width="44" height="44"><span>likewise</span><img src="../media/em-heart.webp" alt="" width="44" height="44"><span>in short</span><img src="../media/em-coffee.webp" alt="" width="44" height="44"><span>fortunately</span><img src="../media/em-partyface.webp" alt="" width="44" height="44"><span>to me</span><img src="../media/em-speech.webp" alt="" width="44" height="44"></div></div></div>
 
 <!-- PRACTICE -->
 <section id="practice" data-name="Упражнения">
@@ -880,14 +957,15 @@ html:not(.gs) .rv:not(.in){translate:0 26px}
 function linkInit(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G = window.gsap && window.ScrollTrigger && !reduce ? window.gsap : null;
-  if(G){ try{ G.registerPlugin(ScrollTrigger); window.SplitText && G.registerPlugin(SplitText); }catch(e){ G = null; } }
+  if(G){ try{ G.registerPlugin(ScrollTrigger); window.SplitText && G.registerPlugin(SplitText); window.MotionPathPlugin && G.registerPlugin(MotionPathPlugin); }catch(e){ G = null; } }
   if(G){ document.documentElement.classList.add('gs'); ScrollTrigger.config({ignoreMobileResize:true}); }
   function $(s,r){ return (r||document).querySelector(s); }
   function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
   function h(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; }
   function ic(n){ return '<svg class="ic"><use href="#i-'+n+'"/></svg>'; }
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
-  function sayBtn(t){ return '<button class="say" type="button" data-say="'+esc(t)+'" aria-label="Озвучить">'+ic('volume-2')+'</button>'; }
+  var EQ = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  function sayBtn(t){ return '<button class="say" type="button" data-say="'+esc(t)+'" aria-label="Озвучить">'+ic('volume-2')+EQ+'</button>'; }
   function en(t){ return '<span class="de" lang="en">'+t+'</span>'; }
   function whenVisible(el, on, off, th){
     if(!el) return;
@@ -901,13 +979,21 @@ function linkInit(){
   if(!tts) document.documentElement.classList.add('no-tts');
   function pickVoice(){ try{ var v = speechSynthesis.getVoices(); enVoice = v.find(function(x){ return /^en(-|_)GB/i.test(x.lang); }) || v.find(function(x){ return /^en(-|_|$)/i.test(x.lang); }) || null; }catch(e){} }
   if(tts){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+  var curU = null;
   function say(text, btn){
     if(!tts || !text) return;
     try{
       speechSynthesis.cancel();
+      $$('.say.on').forEach(function(x){ x.classList.remove('on', 'playing'); });
       var u = new SpeechSynthesisUtterance(text);
       u.lang = enVoice ? enVoice.lang : 'en-GB'; u.rate = .92; if(enVoice) u.voice = enVoice;
-      if(btn){ btn.classList.add('on'); u.onend = u.onerror = function(){ btn.classList.remove('on'); }; }
+      curU = u;
+      if(btn){
+        if(!btn.querySelector('.eq')) btn.insertAdjacentHTML('beforeend', EQ);
+        btn.classList.add('on');
+        u.onstart = function(){ if(curU === u) btn.classList.add('playing'); };
+        u.onend = u.onerror = function(){ if(curU !== u) return; curU = null; btn.classList.remove('on', 'playing'); };
+      }
       speechSynthesis.speak(u);
     }catch(e){}
   }
@@ -1326,8 +1412,76 @@ function linkInit(){
   function heroReacts(){ if(!rOn) return; var last = $$('#chat .bub'); if(last.length >= 4) reactBurst(phw, 5, last[3]); rT = setTimeout(heroReacts, 4200); }
   whenVisible(phw, function(){ if(!rOn){ rOn = true; rT = setTimeout(heroReacts, 4800); } }, function(){ rOn = false; clearTimeout(rT); });
 
+  /* keep one-letter Russian words (в, и, с, а, к, о, у, я) on the line with the next word */
+  function tidy(root){
+    if(!root || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:function(n){ var p = n.parentNode; return p && !p.closest('[lang="en"],script,style,svg') && /[а-яё]/i.test(n.nodeValue) ? 1 : 2; }}), n, list = [];
+    while((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ var v = t.nodeValue.replace(/(^|[\s(«])([а-яёА-ЯЁ]) (?=\S)/g, '$1$2 '); if(v !== t.nodeValue) t.nodeValue = v; });
+  }
+  tidy(document.body);
+  new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(x){ if(x.nodeType === 1 && !x.closest('.react')) tidy(x); }); }); }).observe($('main'), {childList:true, subtree:true});
+
   /* two-tone headings */
   $$('h2.mega').forEach(function(hd){ if(hd.children.length) return; var t = hd.textContent, k = t.indexOf('. '); if(k > 0 && k < t.length-2) hd.innerHTML = t.slice(0, k+1) + ' <span class="dim">' + t.slice(k+2) + '</span>'; });
+
+  /* ---------- upgrade: choreography, photos, diagrams ---------- */
+  if(G){
+    var EO = 'power3.out';
+    /* section intro text follows the heading words */
+    var ledeSel = 'section>.wrap>.lede, .taskR>.lede';
+    G.set(ledeSel, {autoAlpha:0, y:18});
+    ScrollTrigger.batch(ledeSel, {start:'top 92%', once:true, onEnter:function(b){ G.to(b, {autoAlpha:1, y:0, duration:.7, ease:EO, stagger:.12, delay:.2}); }});
+    /* five tasks appear one by one along the dashed path */
+    if($('#steps')){
+      G.set('#steps .stp', {autoAlpha:0, y:26});
+      ScrollTrigger.create({trigger:'#steps', start:'top 82%', once:true, onEnter:function(){ G.to('#steps .stp', {autoAlpha:1, y:0, duration:.6, ease:EO, stagger:.11}); }});
+    }
+    /* numbers row */
+    $$('.kpis').forEach(function(k){
+      var it = Array.prototype.slice.call(k.children);
+      G.set(it, {autoAlpha:0, y:20});
+      ScrollTrigger.create({trigger:k, start:'top 90%', once:true, onEnter:function(){ G.to(it, {autoAlpha:1, y:0, duration:.6, ease:EO, stagger:.12}); }});
+    });
+    /* Dias photos: the frame opens, the photo settles to its real size */
+    $$('.pfig').forEach(function(f){
+      var img = $('img', f), r = getComputedStyle(f).borderTopLeftRadius || '24px';
+      G.set(f, {clipPath:'inset(14% 12% 14% 12% round '+r+')'});
+      G.set(img, {scale:1.14});
+      ScrollTrigger.create({trigger:f, start:'top 86%', once:true, onEnter:function(){
+        G.to(f, {clipPath:'inset(0% 0% 0% 0% round '+r+')', duration:1.1, ease:'power3.inOut', onComplete:function(){ G.set(f, {clearProps:'clipPath'}); }});
+        G.to(img, {scale:1, duration:1.5, ease:EO, onComplete:function(){ G.set(img, {clearProps:'transform'}); }});
+      }});
+    });
+    /* blurred room behind "Зачем" drifts slower than the page */
+    if($('.secbg')) G.fromTo('.secbg', {yPercent:-5, scale:1.14}, {yPercent:5, scale:1.14, ease:'none', scrollTrigger:{trigger:'#why', start:'top bottom', end:'bottom top', scrub:true}});
+    /* summary diagrams: the thought travels along the road the linking word chooses */
+    var hoverOK = matchMedia('(hover: hover)').matches;
+    $$('.qd').forEach(function(svg, n){
+      var kind = svg.dataset.qd, paths = $$('.qp', svg), nodes = $$('.qn', svg), arrow = $('.qa', svg), dot = $('.qdot', svg), blink = $('.qblink', svg);
+      paths.forEach(function(p){ var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
+      G.set(nodes, {scale:.3, autoAlpha:0, transformOrigin:'50% 50%'});
+      G.set(arrow, {autoAlpha:0, x:-8});
+      if(dot) G.set(dot, {autoAlpha:0});
+      var D = 1.1, tl = G.timeline({paused:true, defaults:{ease:EO}});
+      var first = kind === 'sum' ? nodes.slice(0, 3) : [nodes[0]], rest = kind === 'sum' ? nodes.slice(3) : nodes.slice(1);
+      tl.to(first, {scale:1, autoAlpha:1, duration:.35, stagger:.08})
+        .addLabel('go')
+        .to(paths, {strokeDashoffset:0, duration:D, ease:'power2.inOut'}, 'go');
+      if(dot && window.MotionPathPlugin){
+        tl.set(dot, {autoAlpha:1}, 'go')
+          .to(dot, {motionPath:{path:paths[0], align:paths[0], alignOrigin:[.5,.5]}, duration:D, ease:'power2.inOut'}, 'go')
+          .to(dot, {autoAlpha:0, duration:.25}, '>-0.05');
+      }
+      var each = kind === 'sum' ? 0 : D / (rest.length + .6);
+      rest.forEach(function(nd, k){ tl.to(nd, {scale:1, autoAlpha:1, duration:.4, ease:'back.out(2.2)'}, kind === 'sum' ? 'go+=' + (D - .1) : 'go+=' + (each * (k + 1) - .05)); });
+      tl.to(arrow, {autoAlpha:1, x:0, duration:.35}, 'go+=' + (D - .2));
+      if(blink) tl.to(blink, {opacity:.2, duration:.16, repeat:5, yoyo:true, ease:'none'}, 'go+=' + (each + .2));
+      ScrollTrigger.create({trigger:svg, start:'top 88%', once:true, onEnter:function(){ tl.delay(n * .14).play(); }});
+      var card = svg.closest('.card');
+      if(card && hoverOK) card.addEventListener('mouseenter', function(){ if(tl.progress() === 1){ tl.delay(0); tl.restart(); } });
+    });
+  }
 
   /* ---------- reveals and headings ---------- */
   if(G){
